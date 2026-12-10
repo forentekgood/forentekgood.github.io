@@ -32,4 +32,4 @@
 
 ## 안내
 
-- [홈페이지](https://forentekgood.github.io/): 복구 분야·작업 환경·사례·구비서류·FAQ 전체 안내
+- [홈페이지](https://forentek.kr/): 복구 분야·작업 환경·사례·구비서류·FAQ 전체 안내
