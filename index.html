@@ -384,6 +384,33 @@
       border: 1px solid var(--line);
     }
     .doc-box h4 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--brand); }
+
+    /* 사례 전문 페이지 링크 */
+    .case-more {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--brand) 28%, transparent);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .case-more:hover {
+      border-color: var(--brand);
+      box-shadow: 0 10px 24px var(--accent-soft);
+    }
+    .case-more strong { display: block; font-size: 15px; font-weight: 800; color: var(--brand); }
+    .case-more span.more-desc { display: block; font-size: 13px; color: var(--muted); margin-top: 3px; }
+    .case-more .more-go {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--brand);
+      white-space: nowrap;
+    }
     .doc-box ul { margin: 0; padding-left: 18px; font-size: 13px; }
     .doc-box li { margin: 4px 0; }
 
@@ -780,6 +807,13 @@
           </ul>
         </div>
       </div>
+      <a class="case-more" href="kakao-recovery.html">
+        <span>
+          <strong>삭제된 카카오톡 복구 사례·절차 전문 보기</strong>
+          <span class="more-desc">단순 삭제와 공장초기화의 차이, 복구 전 꼭 멈춰야 할 행동, 실제 복구 사례 3건과 법원·경찰서 제출용 증거감정 절차를 한 페이지에 정리했습니다.</span>
+        </span>
+        <span class="more-go">자세히 보기 →</span>
+      </a>
     </section>
 
     <section id="docs" class="panel">
