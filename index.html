@@ -2,6 +2,14 @@
 <html lang="ko" data-wide>
 <head>
   <meta charset="UTF-8">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8YW22S5T0P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8YW22S5T0P');
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>(주)포렌텍 | 서울·인천 디지털 포렌식 · 스마트폰 데이터 복구 · 법적 증거 제출</title>
   <meta name="description" content="인천 법원 앞 본사 · 서울·수도권·전국 방문 및 택배 접수 (주)포렌텍. 국내 최다 1,600+ 모델 지원, 삭제된 카카오톡·문자·통화녹음 복구, 침수·파손폰(80%+), 해시값 무결성 검증으로 법적 증거 제출 가능.">
@@ -1134,6 +1142,22 @@
         } catch (e) {}
       });
     })();
+  </script>
+
+  <script>
+    /* GA4 상담 클릭 이벤트: 전화(tel:) / 카카오톡 오픈채팅 */
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      try {
+        if (href.indexOf('tel:') === 0) {
+          gtag('event', 'contact_click', { method: 'phone' });
+        } else if (href.indexOf('open.kakao.com') !== -1) {
+          gtag('event', 'contact_click', { method: 'kakao' });
+        }
+      } catch (err) {}
+    }, true);
   </script>
 </body>
 </html>

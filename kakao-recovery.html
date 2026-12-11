@@ -2,6 +2,14 @@
 <html lang="ko" data-wide>
 <head>
   <meta charset="UTF-8">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8YW22S5T0P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8YW22S5T0P');
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>삭제된 카카오톡 복구 사례·절차 | 공장초기화 전 대처법</title>
   <meta name="description" content="삭제된 카카오톡 대화, 공장초기화만 안 했다면 복구 가능성이 남아 있습니다. 단순 삭제와 초기화의 차이, 복구 전 꼭 멈춰야 할 행동, 실제 복구 사례 3건, 법원·경찰서 제출용 증거감정 절차를 (주)포렌텍이 정리했습니다. 국내외 1,600+ 모델 · 포렌식 복구 80%.">
@@ -1009,6 +1017,22 @@
       const open = item.classList.toggle('open');
       btn.querySelector('.faq-icon').textContent = open ? '−' : '+';
     }
+  </script>
+
+  <script>
+    /* GA4 상담 클릭 이벤트: 전화(tel:) / 카카오톡 오픈채팅 */
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      try {
+        if (href.indexOf('tel:') === 0) {
+          gtag('event', 'contact_click', { method: 'phone' });
+        } else if (href.indexOf('open.kakao.com') !== -1) {
+          gtag('event', 'contact_click', { method: 'kakao' });
+        }
+      } catch (err) {}
+    }, true);
   </script>
 </body>
 </html>
