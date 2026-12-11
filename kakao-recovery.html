@@ -296,6 +296,18 @@
       gap: 6px;
       box-shadow: 0 8px 20px rgba(37, 99, 235, 0.32);
     }
+    .btn-kakao {
+      background: #fee500;
+      color: #191919;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 8px 20px rgba(254, 229, 0, 0.2);
+    }
     .btn-ghost {
       background: rgba(255, 255, 255, 0.1);
       color: #fff;
@@ -625,19 +637,37 @@
       -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--line);
       display: flex;
-      gap: 8px;
+      gap: 7px;
       justify-content: center;
+      align-items: stretch;
     }
     .bottom-bar a {
-      flex: 1;
-      max-width: 220px;
+      flex: 1 1 0;
+      min-width: 0;
+      max-width: 210px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
       text-align: center;
-      padding: 11px 12px;
+      padding: 8px 6px;
       border-radius: 12px;
       font-weight: 700;
       font-size: 13.5px;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .bottom-bar a small {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0;
+      opacity: 0.78;
     }
     .bar-call { background: var(--brand); color: #fff; }
+    .bar-kakao { background: #fee500; color: #191919; }
+    .bar-kakao small { opacity: 0.68; }
     .bar-sms { background: var(--surface-soft); color: var(--ink); border: 1px solid var(--line); }
   </style>
 </head>
@@ -671,6 +701,7 @@
         <p>카카오톡 대화를 지웠다고 휴대폰 메모리까지 흔적이 바로 사라지는 건 아닙니다. 문제는 그다음에 무엇을 하느냐입니다. 백업 없이 공장초기화를 한다거나 기기 변경 후 새 폰에서 로그인부터 하면 남아 있던 조각까지 정리될수 있습니다. 이 페이지에서는 단순 삭제와 초기화가 어떻게 다른지, 지금 당장 멈춰야 할 행동이 무엇인지, 실제 사례와 법원·경찰서 제출용 증거감정 절차까지 순서대로 정리했습니다.</p>
         <div class="hero-actions">
           <a class="btn-primary" href="tel:070-7768-0089">전화 상담 070-7768-0089</a>
+          <a class="btn-kakao" href="https://open.kakao.com/o/s6rgseyg" target="_blank" rel="noopener noreferrer">카톡 상담</a>
           <a class="btn-ghost" href="#cases">실제 복구 사례 3건 보기</a>
         </div>
       </div>
@@ -961,13 +992,15 @@
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <a class="btn-primary" href="tel:070-7768-0089">전화 연결</a>
+        <a class="btn-kakao" href="https://open.kakao.com/o/s6rgseyg" target="_blank" rel="noopener noreferrer">카톡 상담</a>
       </div>
     </section>
   </main>
 
   <div class="bottom-bar">
-    <a class="bar-call" href="tel:070-7768-0089">전화 상담 070-7768-0089</a>
-    <a class="bar-sms" href="tel:010-3089-2789">휴대폰 상담 010-3089-2789</a>
+    <a class="bar-call" href="tel:070-7768-0089"><span>전화 상담</span><small>070-7768-0089</small></a>
+    <a class="bar-kakao" href="https://open.kakao.com/o/s6rgseyg" target="_blank" rel="noopener noreferrer"><span>카톡 상담</span><small>오픈채팅</small></a>
+    <a class="bar-sms" href="tel:010-3089-2789"><span>휴대폰 상담</span><small>010-3089-2789</small></a>
   </div>
 
   <script>
