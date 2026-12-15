@@ -418,7 +418,8 @@
       grid-template-columns: 1fr;
       margin-top: 14px;
     }
-    @media (min-width: 720px) { .case-more-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 560px) { .case-more-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 980px) { .case-more-grid { grid-template-columns: repeat(4, 1fr); } }
     .case-more {
       display: flex;
       flex-direction: column;
@@ -872,6 +873,11 @@
         <a class="case-more" href="photo-recovery.html">
           <strong>사진·동영상 복구 안내</strong>
           <span class="more-desc">영구 삭제·침수폰 복원 사례·절차</span>
+          <span class="more-go">자세히 보기 →</span>
+        </a>
+        <a class="case-more" href="blackbox-recovery.html">
+          <strong>블랙박스 영상 복구 안내</strong>
+          <span class="more-desc">덮어쓰기·포맷·SD카드 사례·절차</span>
           <span class="more-go">자세히 보기 →</span>
         </a>
       </div>
