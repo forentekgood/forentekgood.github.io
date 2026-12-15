@@ -443,7 +443,7 @@
       margin-top: 14px;
     }
     @media (min-width: 560px) { .case-more-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 980px) { .case-more-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 980px) { .case-more-grid { grid-template-columns: repeat(5, 1fr); } }
     .case-more {
       display: flex;
       flex-direction: column;
@@ -602,7 +602,7 @@
     .chapter-banner img {
       display: block;
       width: 100%;
-      height: 212px;
+      height: 110px;
       object-fit: cover;
       object-position: center 58%;
     }
@@ -635,9 +635,9 @@
     }
     @media (max-width: 760px) {
       .chapter-banner { border-radius: 16px; }
-      .chapter-banner img { height: 155px; }
-      .chapter-banner-text { padding: 10px 14px; }
-      .chapter-banner-text p { font-size: 13.5px; line-height: 1.45; max-width: 22em; }
+      .chapter-banner img { height: 84px; }
+      .chapter-banner-text { padding: 8px 16px; }
+      .chapter-banner-text p { font-size: 13px; line-height: 1.35; max-width: 24em; }
     }
 
     .contact-card {
@@ -959,6 +959,11 @@
         <a class="case-more" href="kakao-recovery.html">
           <strong>카카오톡 포렌식·복구 안내</strong>
           <span class="more-desc">단순 삭제·초기화 차이, 사례·절차</span>
+          <span class="more-go">자세히 보기 →</span>
+        </a>
+        <a class="case-more" href="sms-recovery.html">
+          <strong>문자메시지 포렌식·복구 안내</strong>
+          <span class="more-desc">단순 삭제·RCS·통신사 기록 차이, 사례·절차</span>
           <span class="more-go">자세히 보기 →</span>
         </a>
         <a class="case-more" href="call-recording-recovery.html">
@@ -1294,7 +1299,7 @@
       } catch (err) {}
     }, true);
   </script>
-  <!-- 모바일 좌우 스와이프 페이지 전환: 홈 → 카톡 복구 → 통화녹음 복구 → 사진 복구 → 블랙박스 복구 → 홈 순환 -->
+  <!-- 모바일 좌우 스와이프 페이지 전환: 홈 → 카톡 복구 → 문자 복구 → 통화녹음 복구 → 사진 복구 → 블랙박스 복구 → 홈 순환 -->
   <style>
     #ft-swipe-veil {
       position: fixed; inset: 0; background: rgba(255, 255, 255, .42);
@@ -1329,6 +1334,7 @@
     var PAGES = [
       { file: 'index.html', label: '홈' },
       { file: 'kakao-recovery.html', label: '카톡 복구' },
+      { file: 'sms-recovery.html', label: '문자 복구' },
       { file: 'call-recording-recovery.html', label: '통화녹음 복구' },
       { file: 'photo-recovery.html', label: '사진 복구' },
       { file: 'blackbox-recovery.html', label: '블랙박스 복구' }

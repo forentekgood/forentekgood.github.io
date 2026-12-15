@@ -660,7 +660,7 @@
     .chapter-banner img {
       display: block;
       width: 100%;
-      height: 212px;
+      height: 110px;
       object-fit: cover;
       object-position: center 58%;
     }
@@ -693,9 +693,9 @@
     }
     @media (max-width: 760px) {
       .chapter-banner { border-radius: 16px; }
-      .chapter-banner img { height: 155px; }
-      .chapter-banner-text { padding: 10px 14px; }
-      .chapter-banner-text p { font-size: 13.5px; line-height: 1.45; max-width: 22em; }
+      .chapter-banner img { height: 84px; }
+      .chapter-banner-text { padding: 8px 16px; }
+      .chapter-banner-text p { font-size: 13px; line-height: 1.35; max-width: 24em; }
     }
 
     .contact-card {
@@ -769,6 +769,7 @@
       <nav class="nav-links">
         <a href="/#services">복구·포렌식</a>
         <a href="/kakao-recovery.html">카톡 복구</a>
+        <a href="/sms-recovery.html">문자 복구</a>
         <a href="/call-recording-recovery.html" style="color:var(--brand);">통화녹음 복구</a>
         <a href="/photo-recovery.html">사진 복구</a>
         <a href="/blackbox-recovery.html">블랙박스 복구</a>
@@ -1082,6 +1083,7 @@
       </div>
       <div class="rel-grid">
         <a class="rel-link" href="/kakao-recovery.html">삭제된 카카오톡 복구 <span>단순 삭제와 공장초기화 차이 · 사례 3건</span></a>
+        <a class="rel-link" href="/sms-recovery.html">삭제된 문자메시지 복구 <span>SMS·MMS·RCS · 통신사 기록 차이</span></a>
         <a class="rel-link" href="/photo-recovery.html">삭제된 사진·동영상 복구 <span>갤러리 영구삭제 · 초기화 사진 복원</span></a>
         <a class="rel-link" href="/blackbox-recovery.html">블랙박스 영상 복구 <span>덮어쓰기·포맷·SD카드 사례와 제출 절차</span></a>
         <a class="rel-link" href="/#docs">의뢰 방법 및 구비서류 <span>본인·대리인·미성년자·법원 접수</span></a>
@@ -1135,7 +1137,7 @@
       } catch (err) {}
     }, true);
   </script>
-  <!-- 모바일 좌우 스와이프 페이지 전환: 홈 → 카톡 복구 → 통화녹음 복구 → 사진 복구 → 블랙박스 복구 → 홈 순환 -->
+  <!-- 모바일 좌우 스와이프 페이지 전환: 홈 → 카톡 복구 → 문자 복구 → 통화녹음 복구 → 사진 복구 → 블랙박스 복구 → 홈 순환 -->
   <style>
     #ft-swipe-veil {
       position: fixed; inset: 0; background: rgba(255, 255, 255, .42);
@@ -1170,6 +1172,7 @@
     var PAGES = [
       { file: 'index.html', label: '홈' },
       { file: 'kakao-recovery.html', label: '카톡 복구' },
+      { file: 'sms-recovery.html', label: '문자 복구' },
       { file: 'call-recording-recovery.html', label: '통화녹음 복구' },
       { file: 'photo-recovery.html', label: '사진 복구' },
       { file: 'blackbox-recovery.html', label: '블랙박스 복구' }
