@@ -649,9 +649,9 @@
     .chapter-banner img {
       display: block;
       width: 100%;
-      height: auto;
-      aspect-ratio: 2.5 / 1;
+      height: 212px;
       object-fit: cover;
+      object-position: center 58%;
     }
     .chapter-banner::after {
       content: "";
@@ -666,24 +666,25 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 14px 22px;
+      padding: 12px 20px;
       text-align: center;
     }
     .chapter-banner-text p {
       margin: 0;
       color: #fff;
-      font-size: clamp(13.5px, 1.85vw, 22px);
+      font-size: clamp(13px, 1.6vw, 20px);
       font-weight: 800;
-      line-height: 1.5;
+      line-height: 1.45;
       letter-spacing: -0.02em;
       word-break: keep-all;
-      max-width: 32ch;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+      max-width: 23em;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
     }
-    @media (max-width: 560px) {
+    @media (max-width: 760px) {
       .chapter-banner { border-radius: 16px; }
+      .chapter-banner img { height: 155px; }
       .chapter-banner-text { padding: 10px 14px; }
-      .chapter-banner-text p { font-size: 13px; line-height: 1.45; max-width: 23ch; }
+      .chapter-banner-text p { font-size: 13.5px; line-height: 1.45; max-width: 22em; }
     }
 
     .contact-card {
