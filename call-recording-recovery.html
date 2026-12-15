@@ -428,31 +428,6 @@
     .tldr li strong { color: var(--brand); }
     .tldr .updated { margin: 12px 0 0; font-size: 12px; color: var(--muted); }
 
-    /* KPI */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-    @media (min-width: 720px) {
-      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
-    }
-    .kpi {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 16px 14px;
-      box-shadow: var(--shadow);
-    }
-    .kpi strong {
-      display: block;
-      font-size: clamp(17px, 2.6vw, 22px);
-      font-weight: 800;
-      color: var(--brand);
-      letter-spacing: -0.02em;
-    }
-    .kpi span { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; }
-
     /* Section heads */
     .sec-head { margin-bottom: 12px; }
     .sec-head h2 {
@@ -777,25 +752,6 @@
         <li><strong>지금 할 일</strong> — 새 통화와 새 녹음을 멈추고 비행기 모드로 두세요. 초기화·앱 재설치·기기 변경 전에 먼저 상담하세요.</li>
       </ul>
       <p class="updated">작성·검토: (주)포렌텍 · 디지털 포렌식센터 · 최종 확인 2026-12-12</p>
-    </section>
-
-    <section class="kpi-grid" aria-label="포렌텍 복구 기준">
-      <div class="kpi">
-        <strong>1,600+ 모델</strong>
-        <span>국내 1,000 · 해외 600 기종 대응</span>
-      </div>
-      <div class="kpi">
-        <strong>80%</strong>
-        <span>침수·파손폰 데이터 복구 기준</span>
-      </div>
-      <div class="kpi">
-        <strong>90%+</strong>
-        <span>포맷된 HDD 복구 기준</span>
-      </div>
-      <div class="kpi">
-        <strong>증거 제출용</strong>
-        <span>해시값 무결성 검증 · 법원·경찰 제출</span>
-      </div>
     </section>
 
     <figure class="figure">

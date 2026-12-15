@@ -428,31 +428,6 @@
     .tldr li strong { color: var(--brand); }
     .tldr .updated { margin: 12px 0 0; font-size: 12px; color: var(--muted); }
 
-    /* KPI */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-    @media (min-width: 720px) {
-      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
-    }
-    .kpi {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 16px 14px;
-      box-shadow: var(--shadow);
-    }
-    .kpi strong {
-      display: block;
-      font-size: clamp(17px, 2.6vw, 22px);
-      font-weight: 800;
-      color: var(--brand);
-      letter-spacing: -0.02em;
-    }
-    .kpi span { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; }
-
     /* Section heads */
     .sec-head { margin-bottom: 12px; }
     .sec-head h2 {
@@ -777,25 +752,6 @@
         <li><strong>지금 할 일</strong> — 블랙박스 전원을 끄고 SD카드를 분리해 그대로 보관한 뒤, 카드에 쓰기가 일어나는 작업을 하지 말고 상담하세요.</li>
       </ul>
       <p class="updated">작성·검토: (주)포렌텍 · 디지털 포렌식센터 · 최종 확인 2026-12-15</p>
-    </section>
-
-    <section class="kpi-grid" aria-label="포렌텍 복구 기준">
-      <div class="kpi">
-        <strong>1~3시간</strong>
-        <span>영상 존재 여부 1차 확인 기준</span>
-      </div>
-      <div class="kpi">
-        <strong>80%</strong>
-        <span>침수·파손 기기 데이터 복구 기준</span>
-      </div>
-      <div class="kpi">
-        <strong>해시값 검증</strong>
-        <span>제출용 영상 무결성 기록</span>
-      </div>
-      <div class="kpi">
-        <strong>원본 보존</strong>
-        <span>촬영 일시·길이 함께 추출</span>
-      </div>
     </section>
 
     <figure class="figure">
