@@ -236,6 +236,10 @@
     @media (min-width: 820px) {
       .nav-links { display: flex; }
     }
+    /* 상단 메뉴가 8개로 늘어 좁은 데스크톱에서 두 줄로 접히지 않도록 */
+    @media (min-width: 820px) and (max-width: 1060px) {
+      .nav-links { gap: 12px; font-size: 12.8px; }
+    }
 
     .wrap {
       max-width: 1080px;
