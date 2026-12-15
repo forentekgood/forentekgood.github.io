@@ -716,6 +716,88 @@
     }
     .contact-meta { font-size: 13px; color: var(--muted); line-height: 1.7; }
     .contact-meta strong { color: var(--ink); }
+    /* 오시는 길 · 네이버 지도 버튼 */
+    .contact-links { display: flex; align-items: center; justify-content: flex-start; }
+    .map-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      padding: 13px 16px 13px 13px;
+      min-width: 252px;
+      border-radius: 18px;
+      text-decoration: none;
+      color: var(--ink);
+      background:
+        radial-gradient(120% 150% at 100% 0%, rgba(3, 199, 90, 0.10) 0%, rgba(3, 199, 90, 0) 60%),
+        linear-gradient(180deg, #ffffff 0%, #f4f8ff 100%);
+      border: 1px solid rgba(29, 78, 216, 0.13);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 26px -14px rgba(15, 23, 42, 0.28);
+      transition: transform .22s cubic-bezier(.2,.7,.3,1), box-shadow .22s ease, border-color .22s ease;
+    }
+    .map-link::after {
+      content: "";
+      position: absolute;
+      left: 15px; right: 15px; bottom: -1px;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, rgba(3, 199, 90, 0), rgba(3, 199, 90, 0.55), rgba(3, 199, 90, 0));
+      opacity: 0;
+      transition: opacity .22s ease;
+    }
+    .map-link:hover,
+    .map-link:focus-visible {
+      transform: translateY(-3px);
+      border-color: rgba(3, 199, 90, 0.40);
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.05), 0 20px 36px -18px rgba(11, 22, 40, 0.34);
+      outline: none;
+    }
+    .map-link:focus-visible { box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.18), 0 20px 36px -18px rgba(11, 22, 40, 0.34); }
+    .map-link:hover::after,
+    .map-link:focus-visible::after { opacity: 1; }
+    .map-link-icon {
+      flex: 0 0 auto;
+      width: 46px; height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: linear-gradient(160deg, #14cb6d 0%, #03c75a 46%, #02b050 100%);
+      box-shadow: 0 8px 16px -8px rgba(3, 199, 90, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+    }
+    .map-link-icon svg { display: block; }
+    .map-link-text { display: flex; flex-direction: column; gap: 2px; line-height: 1.24; }
+    .map-link-title { font-size: 15.5px; font-weight: 800; letter-spacing: -0.015em; color: var(--ink); }
+    .map-link-sub { font-size: 11.5px; font-weight: 600; letter-spacing: -0.005em; color: #4b6b8a; white-space: nowrap; }
+    .map-link-arrow {
+      margin-left: auto;
+      padding-left: 8px;
+      display: inline-flex;
+      align-items: center;
+      color: #9aa9bd;
+      transition: transform .22s ease, color .22s ease;
+    }
+    .map-link:hover .map-link-arrow,
+    .map-link:focus-visible .map-link-arrow { transform: translateX(2px); color: #03a24b; }
+    @media (max-width: 919px) {
+      .contact-card { grid-template-columns: 1fr; }
+      .contact-links { width: 100%; }
+      .map-link { width: auto; min-width: 258px; }
+    }
+    @media (max-width: 560px) {
+      .map-link { width: 100%; min-width: 0; }
+    }
+    @media (prefers-color-scheme: dark) {
+      .map-link {
+        background:
+          radial-gradient(120% 150% at 100% 0%, rgba(3, 199, 90, 0.18) 0%, rgba(3, 199, 90, 0) 60%),
+          linear-gradient(180deg, #17253b 0%, #111c2e 100%);
+        border-color: rgba(148, 180, 255, 0.16);
+        box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.6);
+      }
+      .map-link:hover,
+      .map-link:focus-visible { border-color: rgba(3, 199, 90, 0.50); }
+      .map-link-sub { color: #9fb4cd; }
+    }
 
     .bottom-bar {
       position: fixed;
@@ -1108,6 +1190,26 @@
         대표 조병규 · 사업자등록번호 107-88-06128 · 통신판매업 제 2015-인천남구-0113 호<br>
         평일 09:00–18:30 · 토요일 10:00–14:00 · FAX 032-207-0269 · support@forentek.co.kr<br>
         대표전화 <strong>070-7768-0089</strong> · 문자/휴대폰 상담 <strong>010-3089-2789</strong>
+      </div>
+
+      <div class="contact-links">
+        <a class="map-link" href="https://map.naver.com/p/entry/place/36523752" target="_blank" rel="noopener noreferrer" aria-label="네이버 지도에서 (주)포렌텍 오시는 길 보기">
+          <span class="map-link-icon">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+              <path d="M12 21.4s6.5-5.8 6.5-10.9A6.5 6.5 0 0 0 12 4a6.5 6.5 0 0 0-6.5 6.5C5.5 15.6 12 21.4 12 21.4Z" fill="#ffffff" fill-opacity=".97"/>
+              <circle cx="12" cy="10.4" r="2.45" fill="#03c75a"/>
+            </svg>
+          </span>
+          <span class="map-link-text">
+            <span class="map-link-title">오시는 길</span>
+            <span class="map-link-sub">네이버 지도에서 위치·길찾기</span>
+          </span>
+          <span class="map-link-arrow">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M9 5l7 7-7 7"/>
+            </svg>
+          </span>
+        </a>
       </div>
     </section>
   </main>
