@@ -1184,11 +1184,11 @@
     if (idx < 0) return;
 
     var MAX_WIDTH = 1024;   // 모바일·태블릿 폭에서만
-    var EDGE = 24;          // 브라우저 가장자리(뒤로가기 제스처) 여백
-    var MIN_DX = 75;        // 최소 가로 이동 거리
-    var MAX_DY = 45;        // 허용 세로 이동 거리
-    var RATIO = 1.8;        // 가로/세로 비율
-    var MAX_MS = 600;       // 최대 소요 시간
+    var EDGE = 14;          // 브라우저 가장자리(뒤로가기 제스처) 여백
+    var MIN_DX = 45;        // 최소 가로 이동 거리
+    var MAX_DY = 70;        // 허용 세로 이동 거리
+    var RATIO = 1.25;       // 가로/세로 비율
+    var MAX_MS = 850;       // 최대 소요 시간
     var BLOCKED = '.tabs, table, input, textarea, select, [data-no-swipe]';
 
     var startX = 0, startY = 0, startT = 0, tracking = false, busy = false, swallow = false;
@@ -1235,7 +1235,7 @@
       busy = true;
       var target = PAGES[(idx + step + PAGES.length) % PAGES.length];
       showHint(target.label, step);
-      window.setTimeout(function () { window.location.href = target.file; }, 120);
+      window.setTimeout(function () { window.location.href = target.file; }, 70);
       window.setTimeout(function () { busy = false; resetVisual(); }, 1500);
     }
 
