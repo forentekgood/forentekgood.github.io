@@ -1135,5 +1135,162 @@
       } catch (err) {}
     }, true);
   </script>
+  <!-- 모바일 좌우 스와이프 페이지 전환: 홈 → 카톡 복구 → 통화녹음 복구 → 사진 복구 → 블랙박스 복구 → 홈 순환 -->
+  <style>
+    #ft-swipe-veil {
+      position: fixed; inset: 0; background: rgba(255, 255, 255, .6);
+      opacity: 0; transition: opacity .12s ease; pointer-events: none; z-index: 9998;
+    }
+    #ft-swipe-veil.show { opacity: 1; }
+    #ft-swipe-hint {
+      position: fixed; top: 50%; transform: translateY(-50%);
+      padding: 9px 16px; border-radius: 999px;
+      background: rgba(17, 24, 39, .88); color: #fff;
+      font: 700 13px/1.2 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      letter-spacing: -.01em; white-space: nowrap; pointer-events: none;
+      opacity: 0; transition: opacity .12s ease; z-index: 9999;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+    }
+    #ft-swipe-hint.show { opacity: 1; }
+    @media (prefers-color-scheme: dark) {
+      #ft-swipe-veil { background: rgba(0, 0, 0, .55); }
+      #ft-swipe-hint { background: rgba(243, 244, 246, .92); color: #111827; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #ft-swipe-veil, #ft-swipe-hint { transition: none; }
+    }
+  </style>
+  <script>
+  (function () {
+    'use strict';
+    /* 터치 기기에서만 동작한다. 데스크톱 마우스 드래그는 touch 이벤트를 만들지 않으므로 반응하지 않는다. */
+    var hasTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints || 0) > 0;
+    if (!hasTouch) return;
+
+    var PAGES = [
+      { file: 'index.html', label: '홈' },
+      { file: 'kakao-recovery.html', label: '카톡 복구' },
+      { file: 'call-recording-recovery.html', label: '통화녹음 복구' },
+      { file: 'photo-recovery.html', label: '사진 복구' },
+      { file: 'blackbox-recovery.html', label: '블랙박스 복구' }
+    ];
+
+    var here = (window.location.pathname.split('/').pop() || '').toLowerCase();
+    if (!here) here = 'index.html';
+    var idx = -1, i;
+    for (i = 0; i < PAGES.length; i++) {
+      if (PAGES[i].file === here) { idx = i; break; }
+    }
+    if (idx < 0) return;
+
+    var MAX_WIDTH = 1024;   // 모바일·태블릿 폭에서만
+    var EDGE = 24;          // 브라우저 가장자리(뒤로가기 제스처) 여백
+    var MIN_DX = 75;        // 최소 가로 이동 거리
+    var MAX_DY = 45;        // 허용 세로 이동 거리
+    var RATIO = 1.8;        // 가로/세로 비율
+    var MAX_MS = 600;       // 최대 소요 시간
+    var BLOCKED = '.tabs, table, input, textarea, select, [data-no-swipe]';
+
+    var startX = 0, startY = 0, startT = 0, tracking = false, busy = false, swallow = false;
+    var veil = null, hint = null;
+
+    function scrollableX(el) {
+      for (var n = el; n && n.nodeType === 1 && n !== document.documentElement; n = n.parentElement) {
+        if (n.scrollWidth - n.clientWidth > 4) {
+          var ox = '';
+          try { ox = window.getComputedStyle(n).overflowX; } catch (e) {}
+          if (ox === 'auto' || ox === 'scroll') return true;
+        }
+      }
+      return false;
+    }
+
+    function ensureUi() {
+      if (veil || !document.body) return;
+      veil = document.createElement('div');
+      veil.id = 'ft-swipe-veil';
+      hint = document.createElement('div');
+      hint.id = 'ft-swipe-hint';
+      document.body.appendChild(veil);
+      document.body.appendChild(hint);
+    }
+
+    function resetVisual() {
+      if (veil) veil.classList.remove('show');
+      if (hint) hint.classList.remove('show');
+    }
+
+    function showHint(label, step) {
+      ensureUi();
+      if (!hint) return;
+      hint.textContent = step > 0 ? label + ' →' : '← ' + label;
+      hint.style.right = step > 0 ? '16px' : 'auto';
+      hint.style.left = step > 0 ? 'auto' : '16px';
+      veil.classList.add('show');
+      hint.classList.add('show');
+    }
+
+    function go(step) {
+      if (busy) return;
+      busy = true;
+      var target = PAGES[(idx + step + PAGES.length) % PAGES.length];
+      showHint(target.label, step);
+      window.setTimeout(function () { window.location.href = target.file; }, 120);
+      window.setTimeout(function () { busy = false; resetVisual(); }, 1500);
+    }
+
+    document.addEventListener('touchstart', function (e) {
+      tracking = false;
+      if (busy || e.touches.length !== 1) return;          // 단일 터치만
+      if (window.innerWidth > MAX_WIDTH) return;
+      var t = e.touches[0];
+      var x = t.clientX, y = t.clientY;
+      if (x < EDGE || x > window.innerWidth - EDGE) return; // 가장자리 제스처 무시
+      var el = e.target;
+      if (el && el.closest && el.closest(BLOCKED)) return;  // 가로 스크롤·입력 영역 무시
+      if (el && scrollableX(el)) return;
+      startX = x; startY = y; startT = Date.now(); tracking = true;
+    }, { passive: true });
+
+    document.addEventListener('touchmove', function (e) {
+      if (!tracking) return;
+      if (e.touches.length !== 1) { tracking = false; return; }
+      var dx = e.touches[0].clientX - startX;
+      var dy = e.touches[0].clientY - startY;
+      if (Math.abs(dy) > MAX_DY && Math.abs(dy) > Math.abs(dx)) tracking = false; // 세로 스크롤
+    }, { passive: true });
+
+    document.addEventListener('touchend', function (e) {
+      if (!tracking) return;
+      tracking = false;
+      if (e.touches.length !== 0) return;                   // 멀티터치 종료 무시
+      var t = e.changedTouches && e.changedTouches[0];
+      if (!t) return;
+      var dx = t.clientX - startX, dy = t.clientY - startY, dt = Date.now() - startT;
+      var adx = Math.abs(dx), ady = Math.abs(dy);
+      if (dt > MAX_MS || adx < MIN_DX || ady > MAX_DY || adx <= ady * RATIO) return;
+      if (window.innerWidth > MAX_WIDTH) return;
+      swallow = true;
+      window.setTimeout(function () { swallow = false; }, 700);
+      go(dx < 0 ? 1 : -1);                                  // 왼쪽으로 밀면 다음, 오른쪽으로 밀면 이전
+    }, { passive: true });
+
+    document.addEventListener('touchcancel', function () { tracking = false; }, { passive: true });
+
+    /* 스와이프 직후 손가락 아래 링크가 함께 눌리는 것을 막는다 */
+    document.addEventListener('click', function (e) {
+      if (!swallow) return;
+      swallow = false;
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
+
+    /* 뒤로가기(bfcache) 복귀 시 흐려진 화면이 남지 않도록 원복 */
+    window.addEventListener('pageshow', function () {
+      busy = false; tracking = false; swallow = false;
+      resetVisual();
+    });
+  })();
+  </script>
 </body>
 </html>
