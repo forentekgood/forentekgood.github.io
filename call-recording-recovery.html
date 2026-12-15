@@ -1138,7 +1138,7 @@
   <!-- 모바일 좌우 스와이프 페이지 전환: 홈 → 카톡 복구 → 통화녹음 복구 → 사진 복구 → 블랙박스 복구 → 홈 순환 -->
   <style>
     #ft-swipe-veil {
-      position: fixed; inset: 0; background: rgba(255, 255, 255, .6);
+      position: fixed; inset: 0; background: rgba(255, 255, 255, .42);
       opacity: 0; transition: opacity .12s ease; pointer-events: none; z-index: 9998;
     }
     #ft-swipe-veil.show { opacity: 1; }
@@ -1153,7 +1153,7 @@
     }
     #ft-swipe-hint.show { opacity: 1; }
     @media (prefers-color-scheme: dark) {
-      #ft-swipe-veil { background: rgba(0, 0, 0, .55); }
+      #ft-swipe-veil { background: rgba(0, 0, 0, .45); }
       #ft-swipe-hint { background: rgba(243, 244, 246, .92); color: #111827; }
     }
     @media (prefers-reduced-motion: reduce) {
