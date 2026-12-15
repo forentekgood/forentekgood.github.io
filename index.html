@@ -455,12 +455,13 @@
       border: 1px solid color-mix(in srgb, var(--brand) 28%, transparent);
       transition: border-color 0.2s, box-shadow 0.2s;
     }
+    .case-more .nw { white-space: nowrap; }
     .case-more:hover {
       border-color: var(--brand);
       box-shadow: 0 10px 24px var(--accent-soft);
     }
     .case-more strong { display: block; font-size: 15px; font-weight: 800; color: var(--brand); line-height: 1.35; word-break: keep-all; text-wrap: balance; }
-    .case-more span.more-desc { display: block; font-size: 13px; line-height: 1.5; color: var(--muted); margin-top: 3px; }
+    .case-more span.more-desc { display: block; font-size: 13px; line-height: 1.5; color: var(--muted); margin-top: 3px; word-break: keep-all; }
     .case-more .more-go {
       margin-top: auto;
       padding-top: 10px;
@@ -958,27 +959,27 @@
       <div class="case-more-grid">
         <a class="case-more" href="kakao-recovery.html">
           <strong>카카오톡 <span style="white-space:nowrap">포렌식·복구</span> 안내</strong>
-          <span class="more-desc">단순 삭제·초기화 차이, 사례·절차</span>
+          <span class="more-desc"><span class="nw">단순 삭제·초기화</span> 차이, <span class="nw">사례·절차</span></span>
           <span class="more-go">자세히 보기 →</span>
         </a>
         <a class="case-more" href="sms-recovery.html">
           <strong>문자메시지 <span style="white-space:nowrap">포렌식·복구</span> 안내</strong>
-          <span class="more-desc">단순 삭제·RCS·통신사 기록 차이, 사례·절차</span>
+          <span class="more-desc"><span class="nw">단순 삭제·RCS·통신사</span> 기록 차이, <span class="nw">사례·절차</span></span>
           <span class="more-go">자세히 보기 →</span>
         </a>
         <a class="case-more" href="call-recording-recovery.html">
           <strong>통화녹음 <span style="white-space:nowrap">포렌식·복구</span> 안내</strong>
-          <span class="more-desc">갤럭시·아이폰 녹음 복구 사례·절차</span>
+          <span class="more-desc"><span class="nw">갤럭시·아이폰</span> 녹음 복구 <span class="nw">사례·절차</span></span>
           <span class="more-go">자세히 보기 →</span>
         </a>
         <a class="case-more" href="photo-recovery.html">
           <strong>사진·동영상 데이터복구 안내</strong>
-          <span class="more-desc">영구 삭제·침수폰 복원 사례·절차</span>
+          <span class="more-desc"><span class="nw">영구 삭제·침수폰</span> 복원 <span class="nw">사례·절차</span></span>
           <span class="more-go">자세히 보기 →</span>
         </a>
         <a class="case-more" href="blackbox-recovery.html">
           <strong>블랙박스 영상 데이터복구 안내</strong>
-          <span class="more-desc">덮어쓰기·포맷·SD카드 사례·절차</span>
+          <span class="more-desc"><span class="nw">덮어쓰기·포맷·SD카드</span> <span class="nw">사례·절차</span></span>
           <span class="more-go">자세히 보기 →</span>
         </a>
       </div>
