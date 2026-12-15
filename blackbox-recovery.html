@@ -347,6 +347,27 @@
     }
     .hero-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
+    /* 모바일: 히어로 버튼 2개를 가로 한 줄로 */
+    @media (max-width: 720px) {
+      .hero { padding: 26px 16px; }
+      .hero-actions { flex-wrap: nowrap; gap: 6px; }
+      .hero-actions > a {
+        flex: 1 1 auto;
+        min-width: 0;
+        justify-content: center;
+        text-align: center;
+        white-space: nowrap;
+        font-size: clamp(11px, 3.35vw, 13px);
+        letter-spacing: -0.03em;
+        padding: 12px 5px;
+      }
+    }
+    /* 아주 좁은 화면(360px 미만)은 예전처럼 위아래로 */
+    @media (max-width: 359px) {
+      .hero-actions { flex-wrap: wrap; }
+      .hero-actions > a { flex: 1 1 100%; font-size: 13px; }
+    }
+
     /* Article figures */
     .figure {
       margin: 0;
