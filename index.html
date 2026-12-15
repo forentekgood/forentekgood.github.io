@@ -585,6 +585,56 @@
     .faq-icon { font-weight: 800; color: var(--brand); flex: 0 0 auto; }
 
     /* Contact / Footer */
+    /* 하단 단락 구분 배너 (가로 2.5 : 세로 1) + 흰색 문구 */
+    .chapter-banner {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      background: var(--navy);
+      line-height: 0;
+    }
+    .chapter-banner img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 2.5 / 1;
+      object-fit: cover;
+    }
+    .chapter-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(6, 12, 24, 0.74) 0%, rgba(6, 12, 24, 0.52) 48%, rgba(6, 12, 24, 0.40) 100%);
+    }
+    .chapter-banner-text {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px;
+      text-align: center;
+    }
+    .chapter-banner-text p {
+      margin: 0;
+      color: #fff;
+      font-size: clamp(13.5px, 1.85vw, 22px);
+      font-weight: 800;
+      line-height: 1.5;
+      letter-spacing: -0.02em;
+      word-break: keep-all;
+      max-width: 32ch;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+    }
+    @media (max-width: 560px) {
+      .chapter-banner { border-radius: 16px; }
+      .chapter-banner-text { padding: 10px 14px; }
+      .chapter-banner-text p { font-size: 13px; line-height: 1.45; max-width: 23ch; }
+    }
+
     .contact-card {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -805,10 +855,6 @@
       </div>
     </section>
 
-    <div class="chapter-photo">
-      <img src="divider-forensic-lab.jpg" alt="포렌텍 디지털 포렌식 센터 — 다기종 스마트폰 동시 추출 장비와 데이터 분석 모니터" width="1750" height="700" loading="lazy" decoding="async">
-    </div>
-
     <section id="lab">
       <div class="sec-head">
         <div>
@@ -840,10 +886,6 @@
         </div>
       </div>
     </section>
-
-    <div class="chapter-photo">
-      <img src="divider-case-analysis.jpg" alt="분해한 스마트폰 메인보드를 핀셋으로 정밀 점검하는 포렌식 분석 작업" width="1750" height="700" loading="lazy" decoding="async">
-    </div>
 
     <section id="cases" class="panel">
       <div class="sec-head">
@@ -1155,6 +1197,13 @@
         </div>
       </div>
     </section>
+
+    <div class="chapter-banner">
+      <img src="divider-closing-brand.jpg" alt="포렌텍 디지털 포렌식 분석실 야간 전경" width="1750" height="700" loading="lazy" decoding="async">
+      <div class="chapter-banner-text">
+        <p>포렌텍은 고객 만족을 최고의 가치로 추구하는 디지털 포렌식 기업입니다.</p>
+      </div>
+    </div>
 
     <section class="contact-card">
       <div class="contact-meta">

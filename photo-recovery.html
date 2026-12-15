@@ -644,6 +644,56 @@
     .rel-link span { display: block; font-size: 12px; font-weight: 500; color: var(--muted); margin-top: 3px; }
 
     /* Contact / bottom */
+    /* 하단 단락 구분 배너 (가로 2.5 : 세로 1) + 흰색 문구 */
+    .chapter-banner {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      background: var(--navy);
+      line-height: 0;
+    }
+    .chapter-banner img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 2.5 / 1;
+      object-fit: cover;
+    }
+    .chapter-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(6, 12, 24, 0.74) 0%, rgba(6, 12, 24, 0.52) 48%, rgba(6, 12, 24, 0.40) 100%);
+    }
+    .chapter-banner-text {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px;
+      text-align: center;
+    }
+    .chapter-banner-text p {
+      margin: 0;
+      color: #fff;
+      font-size: clamp(13.5px, 1.85vw, 22px);
+      font-weight: 800;
+      line-height: 1.5;
+      letter-spacing: -0.02em;
+      word-break: keep-all;
+      max-width: 32ch;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+    }
+    @media (max-width: 560px) {
+      .chapter-banner { border-radius: 16px; }
+      .chapter-banner-text { padding: 10px 14px; }
+      .chapter-banner-text p { font-size: 13px; line-height: 1.45; max-width: 23ch; }
+    }
+
     .contact-card {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -1032,6 +1082,13 @@
         <a class="rel-link" href="/#docs">의뢰 방법 및 구비서류 <span>본인·대리인·미성년자·법원 접수</span></a>
       </div>
     </section>
+
+    <div class="chapter-banner">
+      <img src="divider-photo-restore.jpg" alt="복구된 사진 썸네일을 확인하는 사진·동영상 복구 워크스테이션" width="1750" height="700" loading="lazy" decoding="async">
+      <div class="chapter-banner-text">
+        <p>소중한 기억과 결정적 순간의 사진·영상, 원본의 가치를 그대로 지켜냅니다.</p>
+      </div>
+    </div>
 
     <section class="contact-card">
       <div class="contact-meta">
