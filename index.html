@@ -115,6 +115,9 @@
       background: color-mix(in srgb, var(--bg) 85%, transparent);
       border-bottom: 1px solid var(--line);
     }
+    /* 앵커 이동 시 고정 상단바에 제목이 가리지 않도록 */
+    [id] { scroll-margin-top: 76px; }
+
     .topbar-inner {
       max-width: 1080px;
       margin: 0 auto;
