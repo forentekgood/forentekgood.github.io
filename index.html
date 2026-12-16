@@ -435,7 +435,7 @@
     }
     .doc-box h4 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--brand); }
 
-    /* 사례 전문 페이지 링크 (가로 3칸 미니 카드) */
+    /* 사례 전문 페이지 링크 (가로 3칸 × 2줄 미니 카드) */
     .case-more-grid {
       display: grid;
       gap: 12px;
@@ -443,7 +443,7 @@
       margin-top: 14px;
     }
     @media (min-width: 560px) { .case-more-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 980px) { .case-more-grid { grid-template-columns: repeat(5, 1fr); } }
+    @media (min-width: 980px) { .case-more-grid { grid-template-columns: repeat(3, 1fr); } }
     .case-more {
       display: flex;
       flex-direction: column;
@@ -1064,6 +1064,11 @@
           <span class="more-desc"><span class="nw">덮어쓰기·포맷·SD카드</span> <span class="nw">사례·절차</span></span>
           <span class="more-go">자세히 보기 →</span>
         </a>
+        <a class="case-more" href="usb-hdd-recovery.html">
+          <strong>USB·외장하드 <span style="white-space:nowrap">데이터복구</span> 안내</strong>
+          <span class="more-desc"><span class="nw">인식 불가·포맷·딸깍거림</span> <span class="nw">사례·절차</span></span>
+          <span class="more-go">자세히 보기 →</span>
+        </a>
       </div>
     </section>
 
@@ -1402,7 +1407,7 @@
       } catch (err) {}
     }, true);
   </script>
-  <!-- 모바일 좌우 스와이프 페이지 전환: 홈 → 카톡 복구 → 문자 복구 → 통화녹음 복구 → 사진 복구 → 블랙박스 복구 → 홈 순환 -->
+  <!-- 모바일 좌우 스와이프 페이지 전환: 홈 → 카톡 복구 → 문자 복구 → 통화녹음 복구 → 사진 복구 → 블랙박스 복구 → USB·외장하드 복구 → 홈 순환 -->
   <style>
     #ft-swipe-veil {
       position: fixed; inset: 0; background: rgba(255, 255, 255, .42);
@@ -1440,7 +1445,8 @@
       { file: 'sms-recovery.html', label: '문자 복구' },
       { file: 'call-recording-recovery.html', label: '통화녹음 복구' },
       { file: 'photo-recovery.html', label: '사진 복구' },
-      { file: 'blackbox-recovery.html', label: '블랙박스 복구' }
+      { file: 'blackbox-recovery.html', label: '블랙박스 복구' },
+      { file: 'usb-hdd-recovery.html', label: 'USB·외장하드 복구' }
     ];
 
     var here = (window.location.pathname.split('/').pop() || '').toLowerCase();

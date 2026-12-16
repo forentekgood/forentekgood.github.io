@@ -241,12 +241,14 @@
       font-weight: 700;
       white-space: nowrap;
     }
-    @media (min-width: 820px) {
+    /* 메뉴 항목이 두 줄로 접히지 않도록 한 줄 고정 */
+    .nav-links a { white-space: nowrap; }
+    /* 메뉴가 8~9개로 늘어 한 줄에 들어가는 폭에서만 펼친다 (그 아래는 좌우 스와이프·하단 바 사용) */
+    @media (min-width: 1024px) {
       .nav-links { display: flex; }
     }
-    /* 상단 메뉴가 8개로 늘어 좁은 데스크톱에서 두 줄로 접히지 않도록 */
-    @media (min-width: 820px) and (max-width: 1060px) {
-      .nav-links { gap: 12px; font-size: 12.8px; }
+    @media (min-width: 1024px) and (max-width: 1180px) {
+      .nav-links { gap: 10px; font-size: 12.6px; }
     }
 
     .wrap {
@@ -859,6 +861,7 @@
         <a href="/call-recording-recovery.html">통화녹음 복구</a>
         <a href="/photo-recovery.html">사진 복구</a>
         <a href="/blackbox-recovery.html" style="color:var(--brand);">블랙박스 복구</a>
+        <a href="/usb-hdd-recovery.html">USB·외장하드 복구</a>
         <a href="#faq">문의 전 확인</a>
       </nav>
       <a class="nav-cta" href="tel:070-7768-0089">070-7768-0089</a>
@@ -1253,7 +1256,7 @@
       } catch (err) {}
     }, true);
   </script>
-  <!-- 모바일 좌우 스와이프 페이지 전환: 홈 → 카톡 복구 → 문자 복구 → 통화녹음 복구 → 사진 복구 → 블랙박스 복구 → 홈 순환 -->
+  <!-- 모바일 좌우 스와이프 페이지 전환: 홈 → 카톡 복구 → 문자 복구 → 통화녹음 복구 → 사진 복구 → 블랙박스 복구 → USB·외장하드 복구 → 홈 순환 -->
   <style>
     #ft-swipe-veil {
       position: fixed; inset: 0; background: rgba(255, 255, 255, .42);
@@ -1291,7 +1294,8 @@
       { file: 'sms-recovery.html', label: '문자 복구' },
       { file: 'call-recording-recovery.html', label: '통화녹음 복구' },
       { file: 'photo-recovery.html', label: '사진 복구' },
-      { file: 'blackbox-recovery.html', label: '블랙박스 복구' }
+      { file: 'blackbox-recovery.html', label: '블랙박스 복구' },
+      { file: 'usb-hdd-recovery.html', label: 'USB·외장하드 복구' }
     ];
 
     var here = (window.location.pathname.split('/').pop() || '').toLowerCase();
