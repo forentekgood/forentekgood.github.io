@@ -1566,5 +1566,23 @@
     });
   })();
   </script>
+  <!-- 카카오 픽셀 (포렌텍 forentek.kr) -->
+  <script type="text/javascript" charset="UTF-8" src="//t1.kakaocdn.net/kas/static/kp.js"></script>
+  <script type="text/javascript">
+    kakaoPixel('2239623950307774405').pageView();
+    /* 카카오 픽셀 전환 이벤트: 전화하기(Phone) / 카카오톡 상담(KakaoTalk) */
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      try {
+        if (href.indexOf('tel:') === 0) {
+          kakaoPixel('2239623950307774405').participation('Phone');
+        } else if (href.indexOf('open.kakao.com') !== -1) {
+          kakaoPixel('2239623950307774405').participation('KakaoTalk');
+        }
+      } catch (err) {}
+    }, true);
+  </script>
 </body>
 </html>
