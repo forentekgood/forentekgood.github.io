@@ -1433,5 +1433,33 @@
       } catch (err) {}
     }, true);
   </script>
+  <!-- 네이버 전환 추적 공통 스크립트 (포렌텍 forentek.kr, 공통키 s_3fd4011a5542) -->
+  <script type="text/javascript" src="//wcs.naver.net/wcslog.js"></script>
+  <script type="text/javascript">
+    if (window.wcs) {
+      if (!wcs_add) var wcs_add = {};
+      wcs_add["wa"] = "s_3fd4011a5542";
+      wcs.inflow("forentek.kr");
+      wcs_do();
+    }
+    /* 네이버 전환 이벤트: 전화하기(custom001) / 카카오톡 상담(custom002) */
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      try {
+        if (!window.wcs) return;
+        var _conv = {};
+        if (href.indexOf('tel:') === 0) {
+          _conv.type = 'custom001';
+        } else if (href.indexOf('open.kakao.com') !== -1) {
+          _conv.type = 'custom002';
+        } else {
+          return;
+        }
+        wcs.trans(_conv);
+      } catch (err) {}
+    }, true);
+  </script>
 </body>
 </html>
