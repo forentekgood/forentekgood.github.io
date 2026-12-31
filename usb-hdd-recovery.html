@@ -720,7 +720,8 @@
     .contact-meta { font-size: 13px; color: var(--muted); line-height: 1.7; }
     .contact-meta strong { color: var(--ink); }
     /* 오시는 길 · 네이버 지도 버튼 */
-    .contact-links { display: flex; align-items: center; justify-content: flex-start; }
+    .contact-links { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 10px; }
+    .contact-links .map-link { width: 100%; }
     .map-link {
       position: relative;
       display: inline-flex;
@@ -846,6 +847,18 @@
     .bar-kakao { background: #fee500; color: #191919; }
     .bar-kakao small { opacity: 0.68; }
     .bar-sms { background: var(--surface-soft); color: var(--ink); border: 1px solid var(--line); }
+    .bar-naver { background: #03c75a; color: #fff; }
+    .bar-naver small { opacity: 0.86; }
+    /* 하단 바 버튼 4개: 좁은 화면에서도 줄바꿈·넘침 없이 균등 정렬 */
+    @media (max-width: 600px) {
+      .bottom-bar { gap: 5px; padding-left: 10px; padding-right: 10px; }
+      .bottom-bar a {
+        padding: 8px 3px;
+        font-size: clamp(11px, 3.1vw, 13.5px);
+        letter-spacing: -0.02em;
+      }
+      .bottom-bar a small { font-size: clamp(9.5px, 2.6vw, 11px); letter-spacing: -0.01em; }
+    }
   </style>
 </head>
 <body>
@@ -1248,6 +1261,24 @@
             </svg>
           </span>
         </a>
+        <a class="map-link booking-link" href="https://booking.naver.com/booking/6/bizes/171808" target="_blank" rel="noopener" aria-label="네이버 예약으로 (주)포렌텍 상담 예약하기">
+          <span class="map-link-icon">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+              <rect x="3.4" y="4.8" width="17.2" height="16" rx="3.2" fill="#ffffff" fill-opacity=".97"/>
+              <path d="M8 2.9v3.4M16 2.9v3.4" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M8.4 13.5l2.5 2.5 4.8-5.1" stroke="#03c75a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="map-link-text">
+            <span class="map-link-title">네이버 예약</span>
+            <span class="map-link-sub">온라인으로 상담 시간 예약</span>
+          </span>
+          <span class="map-link-arrow">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M9 5l7 7-7 7"/>
+            </svg>
+          </span>
+        </a>
       </div>
     </section>
   </main>
@@ -1255,6 +1286,7 @@
   <div class="bottom-bar">
     <a class="bar-call" href="tel:070-7768-0089"><span>전화 상담</span><small>070-7768-0089</small></a>
     <a class="bar-kakao" href="https://open.kakao.com/o/s6rgseyg" target="_blank" rel="noopener noreferrer"><span>카카오톡 연결</span><small>문의하기</small></a>
+    <a class="bar-naver" href="https://booking.naver.com/booking/6/bizes/171808" target="_blank" rel="noopener"><span>네이버 예약</span><small>온라인 예약</small></a>
     <a class="bar-sms" href="tel:010-3089-2789"><span>휴대폰 상담</span><small>010-3089-2789</small></a>
   </div>
 
@@ -1267,7 +1299,7 @@
   </script>
 
   <script>
-    /* GA4 상담 클릭 이벤트: 전화(tel:) / 카카오톡 오픈채팅 */
+    /* GA4 상담 클릭 이벤트: 전화(tel:) / 카카오톡 오픈채팅 / 네이버 예약 */
     document.addEventListener('click', function (e) {
       var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
       if (!a) return;
@@ -1277,6 +1309,8 @@
           gtag('event', 'contact_click', { method: 'phone' });
         } else if (href.indexOf('open.kakao.com') !== -1) {
           gtag('event', 'contact_click', { method: 'kakao' });
+        } else if (href.indexOf('booking.naver.com') !== -1) {
+          gtag('event', 'contact_click', { method: 'naver_booking' });
         }
       } catch (err) {}
     }, true);
